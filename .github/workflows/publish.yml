@@ -1,0 +1,39 @@
+name: Stage verified public binaries
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        type: string
+      linux_url:
+        required: true
+        type: string
+      setup_url:
+        required: true
+        type: string
+      runtime_url:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Download and verify exact native packages
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          LINUX_URL: ${{ inputs.linux_url }}
+          SETUP_URL: ${{ inputs.setup_url }}
+          RUNTIME_URL: ${{ inputs.runtime_url }}
+        run: python3 publish.py
+      - name: Stage draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          gh release create "$RELEASE_TAG" download/* --draft --latest=false --target "$GITHUB_SHA" --title "IT Desk $RELEASE_TAG" --notes-file "notes/$RELEASE_TAG.md"
