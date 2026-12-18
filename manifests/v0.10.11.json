@@ -1,0 +1,23 @@
+{
+  "tag": "v0.10.11",
+  "source_commit": "2116a27e513ed29caabdfcc165c826f7a0cbe4c2",
+  "native_checks": "success",
+  "native_workflow": 50221552294,
+  "packages": {
+    "linux": {
+      "name": "itdesk-0.10.11-linux-x86_64.tar.gz",
+      "bytes": 741874234,
+      "sha256": "3265933649a6f78649edbd1a7d40ea309545790dda4f243f1029cb75a7645763"
+    },
+    "setup": {
+      "name": "itdesk-0.10.11-windows-server-x86_64-setup.zip",
+      "bytes": 611039254,
+      "sha256": "9a2e6128dcd718dee787eaaa28fd99b2e6a131b0e64f39547e9c08d5a23bd74c"
+    },
+    "runtime": {
+      "name": "itdesk-0.10.11-windows-x86_64.zip",
+      "bytes": 44073394,
+      "sha256": "0b7d127215cba74f944c9c4f1ac148657e4b177d1b22b69a7e864a10f8bd7731"
+    }
+  }
+}
