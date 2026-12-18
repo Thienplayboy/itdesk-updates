@@ -60,7 +60,7 @@ def main():
     output.mkdir()
     for key, row in manifest['packages'].items():
         name = row['name']
-        if '/' in name or '\\' in name or not re.fullmatch(r'[a-zA-Z0-9.-]+',name):
+        if '/' in name or '\\' in name or not re.fullmatch(r'[a-zA-Z0-9_.-]+',name):
             raise ValueError('Unsafe filename')
         download(os.environ[key.upper()+'_URL'],output/name,row['bytes'],row['sha256'])
         (output/(name+'.sha256')).write_text(row['sha256']+'  '+name+'\n')
